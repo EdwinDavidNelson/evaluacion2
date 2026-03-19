@@ -1,6 +1,0 @@
--- mi primera prueba
-let x : nova_int = 10 + 5;
-let nombre : nova_str = "Hola";
-show x;
-show nombre;
-show "funciona!";

@@ -1,0 +1,44 @@
+-- ============================================================
+-- demo.nova  –  NovaLang demonstration file
+-- ============================================================
+
+-- 1. Integers
+let age   : nova_int   = 21;
+let score : nova_int   = 100 + 50;
+let bonus : nova_int   = score - 30;
+
+-- 2. Floats
+let pi    : nova_float = 3.14;
+let area  : nova_float = pi * 2;
+
+-- 3. Characters
+let grade : nova_char  = 'A';
+
+-- 4. Strings
+let name  : nova_str   = "Nova";
+let msg   : nova_str   = "Hello, World!";
+
+-- 5. Booleans
+let active : nova_bool = yes;
+let done   : nova_bool = no;
+
+-- 6. Print variable values
+show age;
+show score;
+show bonus;
+show pi;
+show area;
+show grade;
+show name;
+show msg;
+show active;
+show done;
+
+-- 7. Print a string literal directly
+show "NovaLang says hello!";
+
+-- 8. Arithmetic expressions in declarations
+let x : nova_int = (10 + 5) * 2;
+let y : nova_int = x / 5;
+show x;
+show y;

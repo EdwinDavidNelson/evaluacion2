@@ -1,5 +1,5 @@
 # ─── NovaLang Compiler Makefile ───────────────────────────────────────────────
-TARGET   = novalang
+TARGET   = backfile
 
 LEX_SRC  = lexer.l
 YAC_SRC  = parser.y
@@ -29,7 +29,7 @@ $(YAC_OUT) $(YAC_HDR): $(YAC_SRC)
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 run: $(TARGET)
-	./$(TARGET) ../examples/demo.nova
+	./$(TARGET) ../examples/demo.bafle
 
 clean:
 	rm -f $(TARGET) $(LEX_OUT) $(YAC_OUT) $(YAC_HDR)

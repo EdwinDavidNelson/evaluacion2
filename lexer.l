@@ -16,17 +16,16 @@ STRING  \"(\\.|[^"\\])*\"
 %%
 
 {WS}                   { /* ignore */ }
-"--"[^\n]*             { /* comment */ }
+"~~"[^\n]*             { /* comment */ }
 
-nova_int               { return NOVA_INT_TYPE; }
-nova_float             { return NOVA_FLOAT_TYPE; }
-nova_char              { return NOVA_CHAR_TYPE; }
-nova_str               { return NOVA_STR_TYPE; }
-nova_bool              { return NOVA_BOOL_TYPE; }
-let                    { return LET; }
+bafle_int              { return BAFLE_INT_TYPE; }
+bafle_float            { return BAFLE_FLOAT_TYPE; }
+bafle_char             { return BAFLE_CHAR_TYPE; }
+bafle_str              { return BAFLE_STR_TYPE; }
+bafle_bool             { return BAFLE_BOOL_TYPE; }
+set                    { return SET; }
+como                   { return COMO; }
 show                   { return SHOW; }
-yes                    { yylval.b_val = 1; return BOOL_LITERAL; }
-no                     { yylval.b_val = 0; return BOOL_LITERAL; }
 
 ":"                    { return COLON; }
 "="                    { return ASSIGN; }
@@ -39,7 +38,12 @@ no                     { yylval.b_val = 0; return BOOL_LITERAL; }
 "/"                    { return DIV; }
 
 {DIGIT}*\.{DIGIT}+     { yylval.f_val = atof(yytext); return FLOAT_LITERAL; }
+
+"1"                    { yylval.b_val = 1; return BOOL_LITERAL; }
+"0"                    { yylval.b_val = 0; return BOOL_LITERAL; }
+
 {DIGIT}+               { yylval.i_val = atoi(yytext); return INT_LITERAL; }
+
 \'.\' { yylval.c_val = yytext[1]; return CHAR_LITERAL; }
 
 {STRING} {

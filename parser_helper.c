@@ -10,7 +10,7 @@ void assign_numeric_value(SymbolEntry* entry, DataType data_type, double value) 
         case TYPE_CHAR:   entry->data.c_value = (char)   value; break;
         case TYPE_BOOL:   entry->data.b_value = (int)    value; break;
         case TYPE_STRING:
-            fprintf(stderr, "TYPE ERROR: Cannot assign numeric value to nova_str\n");
+            fprintf(stderr, "TYPE ERROR: Cannot assign numeric value to bafle_str\n");
             break;
     }
 }
